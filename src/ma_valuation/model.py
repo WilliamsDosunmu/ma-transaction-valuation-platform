@@ -8,6 +8,7 @@ from .wacc import calculate_wacc
 from .three_statement import build_three_statement_forecast, build_opening_balance_sheet
 from .ppa import purchase_price_allocation
 from .merger_model import build_merger_schedule
+from .pro_forma import build_combined_pro_forma
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,7 +20,8 @@ def load_case():
     comps = pd.read_csv(ROOT / "data/comparable_companies.csv")
     precedents = pd.read_csv(ROOT / "data/precedent_transactions.csv")
     opening_raw = pd.read_csv(ROOT / "data/opening_balance_sheet.csv")
-    return assumptions, financials, interim, comps, precedents, opening_raw
+    acquirer_opening_raw = pd.read_csv(ROOT / "data/acquirer_opening_balance_sheet.csv")
+    return assumptions, financials, interim, comps, precedents, opening_raw, acquirer_opening_raw
 
 
 def _ltm_target_metrics(financials, interim):
@@ -38,7 +40,7 @@ def _ltm_target_metrics(financials, interim):
 
 
 def run_model(wacc=None, terminal_growth=None, premium=None, overrides=None):
-    base, financials, interim, comps, precedents, opening_raw = load_case()
+    base, financials, interim, comps, precedents, opening_raw, acquirer_opening_raw = load_case()
     a = {**base, **(overrides or {})}
     target = financials[financials.company == "HubSpot"].sort_values("fiscal_year")
     acquirer = financials[financials.company == "Salesforce"].sort_values("fiscal_year")
@@ -114,6 +116,7 @@ def run_model(wacc=None, terminal_growth=None, premium=None, overrides=None):
         "after_tax_interest": float(year1["after_tax_interest"]),
         "cash_interest_foregone": merger["cash_interest_foregone"],
     })
+    combined_pro_forma = build_combined_pro_forma(acquirer_opening_raw, opening_raw, ppa, merger)
     return {
         "assumptions": a, "target_history": target, "acquirer_history": acquirer,
         "interim": interim, "ltm_metrics": ltm, "opening_balance_sheet": opening_raw,
@@ -127,4 +130,5 @@ def run_model(wacc=None, terminal_growth=None, premium=None, overrides=None):
         "offer_enterprise_value": offer_ev, "premium": prem,
         "wacc": applied_wacc, "wacc_build": wacc_build,
         "terminal_growth": tg, "accretion": accretion, "ppa": ppa, "merger": merger,
+        "acquirer_opening_balance_sheet": acquirer_opening_raw, "combined_pro_forma": combined_pro_forma,
     }
