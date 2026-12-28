@@ -29,7 +29,7 @@ Run tests: `python -m pytest`
 app.py
 config/assumptions.json
 data/illustrative_financials.csv
-docs/ methodology.md
+docs/methodology.md
 src/ma_valuation/
   dcf.py | multiples.py | transaction.py | model.py
 tests/
