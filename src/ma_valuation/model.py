@@ -31,7 +31,7 @@ def _ltm_target_metrics(financials, interim):
     metrics = {}
     for metric in ["revenue", "operating_income", "da", "ebitda", "operating_cash_flow"]:
         metrics[metric] = float(a[metric]) + float(c[metric]) - float(p[metric])
-    metrics["net_income"] = 45.911 + float(c["net_income"]) - float(p["net_income"])
+    metrics["net_income"] = float(a["net_income"]) + float(c["net_income"]) - float(p["net_income"])
     metrics["period"] = "LTM to 2026-09-30"
     return metrics
 
