@@ -23,6 +23,8 @@ def excel_bytes(m):
         m["ppa"]["amortisation_schedule"].to_excel(w, sheet_name="PPA Amortisation", index=False)
         m["merger"]["sources_uses"].to_excel(w, sheet_name="Sources & Uses", index=False)
         m["merger"]["schedule"].to_excel(w, sheet_name="Merger EPS Schedule", index=False)
+        m["combined_pro_forma"]["balance_sheet"].to_excel(w, sheet_name="Combined Pro Forma BS", index=False)
+        m["acquirer_opening_balance_sheet"].to_excel(w, sheet_name="Acquirer Opening BS", index=False)
         m["opening_balance_sheet"].to_excel(w, sheet_name="Opening Balance Sheet", index=False)
         pd.DataFrame([{
             "LTM Revenue": m["ltm_metrics"]["revenue"],
@@ -36,6 +38,10 @@ def excel_bytes(m):
             "Year 1 EPS Impact %": m["accretion"]["accretion_dilution_pct"],
             "Transaction Fees": m["merger"]["transaction_fees"],
             "Sources / Uses Check": m["merger"]["sources_uses_check"],
+            "Combined PF Total Assets": m["combined_pro_forma"]["total_assets"],
+            "Combined PF Total Liabilities": m["combined_pro_forma"]["total_liabilities"],
+            "Combined PF Total Equity": m["combined_pro_forma"]["total_equity"],
+            "Combined PF Balance Check": m["combined_pro_forma"]["balance_sheet_check"],
         }]).to_excel(w, sheet_name="Deal Summary", index=False)
         pd.DataFrame([m["wacc_build"]]).to_excel(w, sheet_name="WACC Build", index=False)
     out.seek(0)
