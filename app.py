@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent/"src"))
 import pandas as pd
+from io import BytesIO
 import plotly.express as px
 import streamlit as st
 from ma_valuation.model import run_model,load_case
@@ -50,3 +51,9 @@ with t4:
     st.caption("Simplified annualised EPS bridge; excludes purchase accounting, stock consideration, fees and other complexities.")
 st.divider()
 st.download_button("Download forecast CSV",m["forecast"].to_csv(index=False),"ma_forecast.csv","text/csv")
+excel = BytesIO()
+with pd.ExcelWriter(excel, engine="openpyxl") as writer:
+    m["history"].to_excel(writer, sheet_name="Historical Inputs", index=False)
+    m["forecast"].to_excel(writer, sheet_name="DCF Forecast", index=False)
+    pd.DataFrame([{"WACC":m["wacc"],"Terminal Growth":m["terminal_growth"],"DCF EV":m["dcf"]["enterprise_value"],"Offer Price":m["offer_price"],"Equity Purchase Price":m["purchase_equity_value"],"Offer EV":m["offer_enterprise_value"],"EPS Impact %":m["accretion"]["accretion_dilution_pct"]}]).to_excel(writer, sheet_name="Deal Summary", index=False)
+st.download_button("Download Excel valuation workbook",excel.getvalue(),"ma_valuation_model.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
