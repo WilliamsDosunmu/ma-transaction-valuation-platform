@@ -1,41 +1,53 @@
 # M&A Transaction & Valuation Platform
 
-Interactive investment-banking-style M&A case study evaluating a **hypothetical Salesforce acquisition of HubSpot**. Includes public-filing historicals, editable DCF, CAPM/WACC cross-check, valuation ranges, offer mechanics, simplified merger consequences and downloadable client materials.
+Interactive investment-banking-style M&A case study evaluating a **hypothetical Salesforce acquisition of HubSpot**. Includes sourced historical financials, an editable DCF, selected public trading comparables, precedent transaction references, a linked five-year three-statement forecast, purchase price allocation and downloadable client materials.
 
 > Educational simulation only. No actual offer, transaction or advisory mandate is implied.
 
 ## Features
 - HubSpot FY2023–FY2025 and Salesforce FY2024–FY2026 reported annual financial history.
-- HubSpot nine-month FY2026 interim snapshot, kept separate and not annualised.
-- Latest HubSpot cash, short-term investments and shares from 30 September 2026 interim reporting.
-- Editable DCF forecast: revenue growth, EBIT margin, D&A, capex and working capital.
-- CAPM/WACC build-up and WACC override.
-- Enterprise-to-equity bridge and per-share value.
-- Trading and precedent EV/EBITDA valuation ranges (illustrative assumptions).
-- Offer premium, cash/debt/stock funding and simplified EPS accretion/dilution.
-- Streamlit dashboard, football field and DCF sensitivity table.
-- Downloadable Excel workbook, PDF advisory report and PowerPoint pitchbook.
+- HubSpot nine-month FY2025 and FY2026 interim data; LTM financials calculated as FY2025 + 9M FY2026 - 9M FY2025.
+- Opening target balance sheet based on HubSpot's 30 September 2026 Form 10-Q.
+- Editable DCF forecast, CAPM/WACC build-up, sensitivity analysis and enterprise-to-equity bridge.
+- Public trading comparables: selected front-office software CY2027E EV/revenue multiples from Qatalyst Partners' Braze merger proxy analysis (19 October 2026 valuation date).
+- Precedent deal reference set covering Slack, Tableau, Marketo and Informatica, with value basis and revenue-period caveats. Only transactions with explicitly reported enterprise value are used in the precedent EV/revenue range.
+- Linked five-year target income statement, cash flow statement and balance sheet, with a visible balance-sheet check.
+- Illustrative purchase price allocation, deferred tax liability, goodwill residual and finite-lived intangible amortisation schedule.
+- Offer premium, cash/debt/stock funding and simplified Year 1 EPS accretion/dilution including PPA amortisation.
+- Streamlit dashboard, valuation football field, downloadable Excel workbook, PDF advisory report and PowerPoint pitchbook.
 - Automated tests and GitHub Actions.
 
 ## Run locally (Windows PowerShell)
+Install Python 3.11+ and Git, then run:
 ```powershell
 git clone https://github.com/WilliamsDosunmu/ma-transaction-valuation-platform.git
 cd ma-transaction-valuation-platform
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 streamlit run app.py
 ```
-Run tests: `python -m pytest`. macOS/Linux activation: `source .venv/bin/activate`.
+Run tests:
+```powershell
+python -m pytest
+```
+macOS/Linux virtual environment activation: `source .venv/bin/activate`.
 
-## Data sources
-HubSpot FY2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm  
-HubSpot Q3 FY2026 Form 10-Q: https://hubspot.gcs-web.com/static-files/2ade97b8-339f-4ed4-b8c5-597a8ba9f29c  
-Salesforce FY2026 Form 10-K: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm  
-See data/source_register.csv for classifications and notes. USD millions unless stated otherwise.
+## Data sources and dating
+- HubSpot FY2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm
+- HubSpot Q3 FY2026 Form 10-Q: https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm
+- Salesforce FY2026 Form 10-K: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm
+- Selected trading comps: Qatalyst Partners analysis in Braze merger proxy, share prices and CY2027E consensus estimates as of 19 October 2026: https://archive.fast-edgar.com/20261130/AK25GQ2CZZ22MZFK22932Z42DBI9ZC22Z282/
+- Precedent deal source links are recorded deal-by-deal in `data/precedent_transactions.csv`.
+- Opening balance-sheet source and classification details are in `data/opening_balance_sheet.csv` and `data/source_register.csv`.
 
-## Assumptions and limitations
-Scenario share price, premium, beta, risk-free rate, equity risk premium, WACC override, forecast drivers, multiples, financing and synergies are illustrative. Trading and precedent multiples are not verified observed data. This is not a full three-statement or merger model: purchase accounting, detailed debt schedules, fees, tax attributes and pro forma balance sheet remain future extensions. Replace assumptions with dated and documented inputs before live use.
+All monetary values are USD millions unless stated otherwise.
+
+## Modelling assumptions and limitations
+Share price, premium, forecast growth/margins, D&A, capex, working capital, stock-based compensation, WACC override, funding mix, synergies, integration costs and PPA fair values/useful lives are scenario assumptions. Public comp multiples are forward EV/revenue multiples and should not be compared mechanically with historical EV/EBITDA. Precedent reference-year revenue is not always announcement-date LTM; deal values also differ in whether they represent enterprise value, equity value or cash consideration. The PPA assumes no tax basis step-up and recognises a deferred tax liability on assumed fair-value step-ups.
+
+The three-statement model uses aggregated 'other net assets' and 'net depreciable operating assets' lines; it does not separately forecast lease liabilities, deferred revenue cohorts, deferred commissions, share repurchases, stock-based compensation dilution, foreign exchange or detailed tax attributes. The EPS bridge is simplified and is not a complete merger model or pro forma consolidated balance sheet. Replace assumptions with dated and independently verified inputs before live use.
 
 ## Disclaimer
 Educational portfolio project only. Not investment, legal, tax or accounting advice.
