@@ -1,6 +1,6 @@
 {
 "case_name":"Hypothetical Salesforce acquisition of HubSpot","currency":"USD","units":"USD millions except per-share data",
-"target_share_price":600.0,"target_shares_m":48.838,"target_cash_m":882.242,"target_marketable_securities_m":0.0,"target_debt_m":0.0,
+"target_share_price":600.0,"target_shares_m":48.836461,"target_cash_m":1121.342,"target_marketable_securities_m":175.414,"target_debt_m":0.0,
 "acquirer_net_income_m":7457.0,"acquirer_diluted_shares_m":956.0,"acquirer_share_price":250.0,
 "tax_rate":0.21,"risk_free_rate":0.04,"equity_risk_premium":0.05,"beta":1.25,"pre_tax_cost_of_debt":0.055,"target_debt_weight":0.0,"wacc_override":0.105,
 "terminal_growth":0.025,"offer_premium":0.25,"cash_funding_pct":0.5,"debt_funding_pct":0.5,"stock_funding_pct":0.0,"debt_interest_rate":0.055,
