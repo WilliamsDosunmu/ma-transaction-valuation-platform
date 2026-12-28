@@ -70,6 +70,8 @@ def pdf_bytes(m):
         ["Offer enterprise value", f"USD {m['offer_enterprise_value']:,.1f}m"],
         ["Public peer median EV / CY27E revenue", f"{m['peer_median']:.2f}x"],
         ["Illustrative goodwill", f"USD {m['ppa']['goodwill']:,.1f}m"],
+        ["Combined pro forma total assets", f"USD {m['combined_pro_forma']['total_assets']:,.1f}m"],
+        ["Combined pro forma balance check", f"USD {m['combined_pro_forma']['balance_sheet_check']:,.6f}m"],
         ["Annual PPA amortisation", f"USD {m['ppa']['annual_amortisation']:,.1f}m"],
         ["WACC / terminal growth", f"{m['wacc']:.2%} / {m['terminal_growth']:.2%}"],
         ["Year 1 EPS impact", f"{m['accretion']['accretion_dilution_pct']:+.1f}%"],
@@ -129,6 +131,8 @@ def pptx_bytes(m):
         "Precedent reference revenues are lagged fiscal years, not announcement-date LTM",
     ])
     add("Three statements and purchase accounting", [
+        f"Combined-company pro forma total assets: USD {m['combined_pro_forma']['total_assets']:,.0f}m",
+        f"Combined-company balance sheet check: USD {m['combined_pro_forma']['balance_sheet_check']:.6f}m",
         f"Illustrative goodwill: USD {m['ppa']['goodwill']:,.0f}m",
         f"Annual PPA amortisation: USD {m['ppa']['annual_amortisation']:,.0f}m",
         f"Maximum balance sheet check: USD {m['three_statement']['balance_sheet_check'].abs().max():.6f}m",
