@@ -49,5 +49,15 @@ Share price, premium, forecast growth/margins, D&A, capex, working capital, stoc
 
 The three-statement model uses aggregated 'other net assets' and 'net depreciable operating assets' lines; it does not separately forecast lease liabilities, deferred revenue cohorts, deferred commissions, share repurchases, stock-based compensation dilution, foreign exchange or detailed tax attributes. The five-year EPS bridge is simplified and is not a complete merger model. A full combined-company pro forma balance sheet is intentionally not shown because a verified acquirer balance sheet on a matching acquisition date is not included; no acquirer balance-sheet values are fabricated. Transaction sources & uses and target-side acquisition accounting are presented separately. Replace assumptions with dated and independently verified inputs before live use.
 
-## Current scope boundary\nThe model now includes a five-year merger financing and EPS schedule, but it is not yet an institutional-grade fully integrated merger model. To complete a combined pro forma balance sheet, the analyst must add a dated, verified Salesforce balance sheet and map its line items to HubSpot's acquisition-date balance sheet, then layer in purchase accounting, debt issuance, cash consideration, stock issuance, transaction fees and tax effects. Detailed lease, deferred revenue, deferred commission, stock-compensation dilution and tax schedules also require additional source data and assumptions.\n\n## Disclaimer
+## Current scope boundary\nThe model now includes a five-year merger financing and EPS schedule, but it is not yet an institutional-grade fully integrated merger model. To complete a combined pro forma balance sheet, the analyst must add a dated, verified Salesforce balance sheet and map its line items to HubSpot's acquisition-date balance sheet, then layer in purchase accounting, debt issuance, cash consideration, stock issuance, transaction fees and tax effects. Detailed lease, deferred revenue, deferred commission, stock-compensation dilution and tax schedules also require additional source data and assumptions.\n\n## Deploy the live dashboard
+
+The repository includes a Render Blueprint (`render.yaml`) for a hosted Streamlit deployment. Open [Deploy to Render](https://render.com/deploy?repo=https://github.com/WilliamsDosunmu/ma-transaction-valuation-platform), sign in to Render, and approve creation of the web service from this repository. Render builds with `pip install -r requirements.txt` and starts the dashboard with `streamlit run app.py`. The free service may sleep when inactive and can take a short time to wake. You can also deploy from [Streamlit Community Cloud](https://share.streamlit.io/) by selecting this repository, branch `main`, and main file `app.py`.
+
+## Data sources
+
+- Salesforce Q3 FY2027 Form 10-Q, balance sheet as at 31 October 2026: `data/acquirer_opening_balance_sheet.csv`.
+- HubSpot Q3 FY2026 Form 10-Q, balance sheet as at 30 September 2026: `data/opening_balance_sheet.csv`.
+- Source URLs, reporting dates, classifications and mapping notes are stored with the data rows.
+
+## Disclaimer
 Educational portfolio project only. Not investment, legal, tax or accounting advice.
