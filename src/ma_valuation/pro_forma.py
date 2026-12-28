@@ -76,6 +76,7 @@ def build_combined_pro_forma(acquirer_raw, target_raw, ppa, merger):
     equity = [
         ("Salesforce existing stockholders' equity", get(acq, "total_equity")),
         ("New acquirer shares issued as consideration", stock_issued),
+        ("Transaction fees expensed at close", -fees),
     ]
     total_assets = sum(v for _, v in assets)
     total_liabilities = sum(v for _, v in liabilities)
