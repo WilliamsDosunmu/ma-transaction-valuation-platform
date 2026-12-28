@@ -61,10 +61,11 @@ def build_merger_schedule(assumptions, purchase_equity_value, target_net_income,
         after_tax_interest = interest * (1 - tax_rate)
         synergy = float(a["synergy_run_rate_m"]) * float(ramp[year - 1])
         integration_cost = float(integration[year - 1])
+        transaction_fee_expense = fees if year == 1 else 0.0
         ppa_amort = float(ppa_annual_amortisation)
         incremental_earnings = (
             float(target_net_income)
-            + (synergy - integration_cost - ppa_amort) * (1 - tax_rate)
+            + (synergy - integration_cost - ppa_amort - transaction_fee_expense) * (1 - tax_rate)
             - after_tax_interest - cash_interest_foregone
         )
         standalone_eps = acq_income / acq_shares
@@ -75,6 +76,7 @@ def build_merger_schedule(assumptions, purchase_equity_value, target_net_income,
             "cash_interest_foregone": cash_interest_foregone,
             "interest_expense": interest, "after_tax_interest": after_tax_interest,
             "synergies": synergy, "integration_costs": integration_cost,
+            "transaction_fee_expense": transaction_fee_expense,
             "ppa_amortisation": ppa_amort, "target_net_income": target_net_income,
             "incremental_earnings": incremental_earnings,
             "standalone_eps": standalone_eps, "pro_forma_eps": pro_forma_eps,
