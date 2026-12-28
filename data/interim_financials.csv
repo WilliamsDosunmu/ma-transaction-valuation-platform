@@ -1,2 +1,2 @@
-company,period,revenue,operating_income,da,ebitda,operating_cash_flow,cash,shares_outstanding_m,source_url,source_status
-HubSpot,9M FY2026 ended 2026-09-30,2740.301,143.155,130.813,273.968,659.607,1121.342,48.838,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/,Reported interim; not annualised
+company,period,revenue,operating_income,da,ebitda,operating_cash_flow,cash,short_term_investments,debt,shares_outstanding_m,source_url,source_status
+HubSpot,9M FY2026 ended 2026-09-30,2740.301,143.155,130.813,273.968,659.607,1121.342,175.414,0,48.836461,https://hubspot.gcs-web.com/static-files/2ade97b8-339f-4ed4-b8c5-597a8ba9f29c,Reported interim; not annualised
