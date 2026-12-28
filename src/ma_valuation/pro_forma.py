@@ -73,8 +73,11 @@ def build_combined_pro_forma(acquirer_raw, target_raw, ppa, merger):
         ("Other noncurrent liabilities and target residual liabilities", get(acq, "other_noncurrent_liabilities") + target_other_liabilities),
         ("Deferred tax liability from PPA", dtl),
     ]
+    target_book_equity = get(tgt, "total_equity")
     equity = [
         ("Salesforce existing stockholders' equity", get(acq, "total_equity")),
+        ("HubSpot historical stockholders' equity before elimination", target_book_equity),
+        ("Elimination of HubSpot historical stockholders' equity", -target_book_equity),
         ("New acquirer shares issued as consideration", stock_issued),
         ("Transaction fees expensed at close", -fees),
     ]
