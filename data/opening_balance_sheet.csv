@@ -1,0 +1,17 @@
+metric,value_usd_m,period,source,source_url,classification,notes
+cash,1121.342,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Cash and cash equivalents
+short_term_investments,175.414,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Short-term investments
+long_term_investments,13.747,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Long-term strategic investments
+accounts_receivable,365.538,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Net accounts receivable
+deferred_commission_current,257.771,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Current deferred commission expense
+prepaid_and_other_current_assets,158.889,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Prepaid expenses and other current assets
+accounts_payable,40.934,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Accounts payable
+accrued_compensation,124.559,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Accrued compensation costs
+accrued_commissions,124.637,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Accrued commissions
+accrued_expenses,192.763,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Accrued expenses and other current liabilities
+deferred_revenue_current,1034.580,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Current deferred revenue
+net_depreciable_assets,451.793,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Property and equipment plus capitalised software plus intangible assets
+total_assets,3480.464,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Total assets
+total_liabilities,1852.877,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Total liabilities
+total_equity,1627.587,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,Total stockholders equity
+debt,0.0,2026-09-30,HubSpot Q3 FY2026 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/hubs-20260930.htm,Reported,No revolver borrowings; excludes operating lease liabilities
