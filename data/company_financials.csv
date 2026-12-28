@@ -1,7 +1,7 @@
 company,fiscal_year,revenue,operating_income,da,ebitda,capex,operating_cash_flow,cash,marketable_securities,total_debt,source_url,source_status
 HubSpot,FY2023,2170.230,-200.929,72.673,-128.256,100.090,350.971,387.987,,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported annual
-HubSpot,FY2024,2627.543,-67.602,96.828,29.226,127.575,598.599,512.667,,,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported annual
-HubSpot,FY2025,3131.266,7.379,136.295,143.674,183.789,760.717,882.242,0,0,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported annual
-Salesforce,FY2024,34857,5011,3959,8970,736,10234,8472,0,0,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported annual
+HubSpot,FY2024,2627.543,-67.602,96.828,29.226,127.575,598.599,512.667,1556.828,458.184,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported annual
+HubSpot,FY2025,3131.266,7.379,136.295,143.674,183.789,760.717,882.242,821.552,0,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported annual
+Salesforce,FY2024,34857,5011,3959,8970,736,10234,8472,,,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported annual
 Salesforce,FY2025,37895,7205,3477,10682,658,13092,8848,5184,8433,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported annual
 Salesforce,FY2026,41525,8331,3631,11962,594,14996,7327,2238,14439,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported annual
