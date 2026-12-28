@@ -1,6 +1,13 @@
-dataset,field_or_scope,source_type,source_url,as_of_date,status,notes
-Target historical financials,All sample rows,Synthetic input,,2025,Illustrative,Replace with HubSpot SEC filings and investor relations reports
-Acquirer historical financials,All sample rows,Synthetic input,,2025,Illustrative,Replace with Salesforce SEC filings and investor relations reports
-Market prices,Target and acquirer prices,Synthetic assumption,,2025,Illustrative,Replace with dated permitted market data
-Trading multiples,Peer valuation multiples,Synthetic assumption,,2025,Illustrative,Build peer set and record EV and LTM financial metric dates
-Precedent transactions,Transaction multiples,Synthetic assumption,,2025,Illustrative,Populate from verified announced deal terms and filings
+company,metric,period,value_usd_m,source,source_url,classification,notes
+HubSpot,Revenue,FY2025,3131.266,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported,USD thousands converted to USD millions
+HubSpot,Operating income,FY2025,7.379,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported,GAAP operating income
+HubSpot,D&A,FY2025,136.295,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported,USD thousands converted to USD millions
+HubSpot,Operating cash flow,FY2025,760.717,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported,USD thousands converted to USD millions
+HubSpot,Cash,FY2025,882.242,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm,Reported,Cash and cash equivalents
+HubSpot,Revenue,9M FY2026,2740.301,SEC Form 10-Q,https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/,Reported,Unaudited nine-month period; not annualised
+Salesforce,Revenue,FY2026,41525,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported,USD millions
+Salesforce,Operating income,FY2026,8331,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported,GAAP operating income
+Salesforce,D&A,FY2026,3631,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported,USD millions
+Salesforce,Operating cash flow,FY2026,14996,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported,USD millions
+Salesforce,Cash,FY2026,7327,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported,Cash and cash equivalents
+Salesforce,Marketable securities,FY2026,2238,SEC Form 10-K,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm,Reported,Current marketable securities
