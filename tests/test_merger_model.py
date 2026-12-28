@@ -29,6 +29,8 @@ def test_sources_and_uses_balance_and_five_year_schedule():
     assert result["stock_funding"] == pytest.approx(200.0)
     assert result["new_shares_m"] == pytest.approx(2.0)
     assert result["schedule"].iloc[0]["closing_debt"] == pytest.approx(360.0)
+    assert result["schedule"].iloc[0]["transaction_fee_expense"] == pytest.approx(100.0)
+    assert result["schedule"].iloc[1]["transaction_fee_expense"] == pytest.approx(0.0)
     assert result["schedule"].iloc[-1]["closing_debt"] == pytest.approx(200.0)
 
 
