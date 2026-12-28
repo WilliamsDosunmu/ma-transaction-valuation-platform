@@ -1,0 +1,23 @@
+metric,value_usd_m,period,source,source_url,classification,notes
+cash,6624,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Cash and cash equivalents
+marketable_securities,702,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Marketable securities
+accounts_receivable,6365,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Net accounts receivable
+capitalised_contract_costs_current,2086,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Current costs capitalised to obtain revenue contracts
+prepaid_and_other_current_assets,2327,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Prepaid expenses and other current assets
+property_and_equipment,2829,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Property and equipment net
+operating_lease_rou_assets,1754,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Operating lease right-of-use assets
+capitalised_contract_costs_noncurrent,2787,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Noncurrent costs capitalised to obtain revenue contracts
+strategic_investments,12226,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Strategic investments
+goodwill,62695,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Goodwill
+acquired_intangible_assets,7205,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Intangible assets acquired through business combinations
+deferred_tax_and_other_assets,3106,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Deferred tax assets and other assets
+total_assets,110706,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Total assets
+accounts_payable_accrued_and_other_current_liabilities,7221,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Accounts payable accrued expenses and other liabilities
+operating_lease_liabilities_current,537,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Current operating lease liabilities
+unearned_revenue,17040,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Unearned revenue
+debt_current,0,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Current debt
+debt_noncurrent,39295,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Noncurrent debt
+operating_lease_liabilities_noncurrent,1871,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Noncurrent operating lease liabilities
+other_noncurrent_liabilities,3779,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Other noncurrent liabilities
+total_liabilities,69743,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Total liabilities
+total_equity,40963,2026-10-31,Salesforce Q3 FY2027 Form 10-Q,https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm,Reported,Total stockholders equity
