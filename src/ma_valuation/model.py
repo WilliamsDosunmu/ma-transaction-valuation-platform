@@ -7,6 +7,7 @@ from .transaction import offer_price, purchase_equity_value, accretion_dilution
 from .wacc import calculate_wacc
 from .three_statement import build_three_statement_forecast, build_opening_balance_sheet
 from .ppa import purchase_price_allocation
+from .merger_model import build_merger_schedule
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -98,6 +99,21 @@ def run_model(wacc=None, terminal_growth=None, premium=None, overrides=None):
         a["tax_rate"], a["synergy_run_rate_m"] * a["synergy_realisation_year_1"],
         a["integration_cost_m"], ppa["annual_amortisation"]
     )
+    merger = build_merger_schedule(a, purchase, ltm["net_income"], ppa["annual_amortisation"])
+    # Use the detailed Year 1 bridge (including foregone cash interest and average debt)
+    # as the headline EPS output.
+    year1 = merger["schedule"].iloc[0]
+    accretion.update({
+        "standalone_eps": float(year1["standalone_eps"]),
+        "pro_forma_eps": float(year1["pro_forma_eps"]),
+        "eps_change": float(year1["pro_forma_eps"] - year1["standalone_eps"]),
+        "accretion_dilution_pct": float(year1["eps_accretion_dilution_pct"]),
+        "debt_funding": merger["debt_funding"],
+        "stock_funding": merger["stock_funding"],
+        "new_shares_m": merger["new_shares_m"],
+        "after_tax_interest": float(year1["after_tax_interest"]),
+        "cash_interest_foregone": merger["cash_interest_foregone"],
+    })
     return {
         "assumptions": a, "target_history": target, "acquirer_history": acquirer,
         "interim": interim, "ltm_metrics": ltm, "opening_balance_sheet": opening_raw,
@@ -110,5 +126,5 @@ def run_model(wacc=None, terminal_growth=None, premium=None, overrides=None):
         "offer_price": offer, "purchase_equity_value": purchase,
         "offer_enterprise_value": offer_ev, "premium": prem,
         "wacc": applied_wacc, "wacc_build": wacc_build,
-        "terminal_growth": tg, "accretion": accretion, "ppa": ppa,
+        "terminal_growth": tg, "accretion": accretion, "ppa": ppa, "merger": merger,
     }
