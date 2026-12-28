@@ -21,6 +21,8 @@ def excel_bytes(m):
         m["precedent_transactions"].to_excel(w, sheet_name="Precedents", index=False)
         m["ppa"]["allocation"].to_excel(w, sheet_name="PPA Allocation", index=False)
         m["ppa"]["amortisation_schedule"].to_excel(w, sheet_name="PPA Amortisation", index=False)
+        m["merger"]["sources_uses"].to_excel(w, sheet_name="Sources & Uses", index=False)
+        m["merger"]["schedule"].to_excel(w, sheet_name="Merger EPS Schedule", index=False)
         m["opening_balance_sheet"].to_excel(w, sheet_name="Opening Balance Sheet", index=False)
         pd.DataFrame([{
             "LTM Revenue": m["ltm_metrics"]["revenue"],
@@ -32,6 +34,8 @@ def excel_bytes(m):
             "Offer EV": m["offer_enterprise_value"], "Peer Median EV/CY27E Revenue": m["peer_median"],
             "Goodwill": m["ppa"]["goodwill"], "Annual PPA Amortisation": m["ppa"]["annual_amortisation"],
             "Year 1 EPS Impact %": m["accretion"]["accretion_dilution_pct"],
+            "Transaction Fees": m["merger"]["transaction_fees"],
+            "Sources / Uses Check": m["merger"]["sources_uses_check"],
         }]).to_excel(w, sheet_name="Deal Summary", index=False)
         pd.DataFrame([m["wacc_build"]]).to_excel(w, sheet_name="WACC Build", index=False)
     out.seek(0)
