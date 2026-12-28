@@ -1,0 +1,8 @@
+{
+"case_name":"Illustrative Salesforce acquisition of HubSpot","currency":"USD","units":"USD millions except per-share data",
+"target_shares_m":51.0,"target_net_debt_m":-500.0,"target_current_share_price":600.0,
+"acquirer_share_price":250.0,"acquirer_shares_m":950.0,"acquirer_net_income_m":6500.0,
+"tax_rate":0.21,"wacc":0.09,"terminal_growth":0.025,"offer_premium":0.25,
+"cash_funding_pct":0.5,"debt_interest_rate":0.055,"synergy_run_rate_m":600.0,
+"synergy_realisation_year_1":0.35,"integration_cost_m":450.0
+}
