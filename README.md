@@ -1,53 +1,40 @@
 # M&A Transaction & Valuation Platform
 
-A reproducible, interactive investment-banking-style M&A case study. The worked example models a **hypothetical Salesforce (NYSE: CRM) acquisition of HubSpot (NYSE: HUBS)**. It is an educational simulation, not a report of an actual offer or transaction.
+Interactive investment-banking-style M&A case study evaluating a **hypothetical Salesforce acquisition of HubSpot**. Includes public-filing historicals, editable DCF, CAPM/WACC cross-check, valuation ranges, offer mechanics, simplified merger consequences and downloadable client materials.
 
-## What it does
-- DCF valuation using unlevered free cash flow, WACC and terminal growth.
-- Public trading comparables and precedent transaction valuation.
-- Enterprise-to-equity bridge and offer-premium analysis.
-- Illustrative EPS accretion/dilution with funding and synergies.
-- WACC / terminal-growth sensitivity analysis.
-- Interactive Streamlit dashboard and CSV exports.
-- Input validation and automated unit tests.
+> Educational simulation only. No actual offer, transaction or advisory mandate is implied.
 
-## Quick start
-Python 3.10+ recommended.
+## Features
+- HubSpot FY2023–FY2025 and Salesforce FY2024–FY2026 reported annual financial history.
+- HubSpot nine-month FY2026 interim snapshot, kept separate and not annualised.
+- Editable DCF forecast: revenue growth, EBIT margin, D&A, capex and working capital.
+- CAPM/WACC build-up and WACC override.
+- Enterprise-to-equity bridge and per-share value.
+- Trading and precedent EV/EBITDA valuation ranges (illustrative assumptions).
+- Offer premium, cash/debt/stock funding and simplified EPS accretion/dilution.
+- Streamlit dashboard, football field and DCF sensitivity table.
+- Downloadable Excel workbook, PDF advisory report and PowerPoint pitchbook.
+- Automated tests and GitHub Actions.
 
-```bash
+## Run locally (Windows PowerShell)
+```powershell
+git clone https://github.com/WilliamsDosunmu/ma-transaction-valuation-platform.git
+cd ma-transaction-valuation-platform
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
+Run tests: `python -m pytest`. macOS/Linux activation: `source .venv/bin/activate`.
 
-Run tests: `python -m pytest`
+## Data sources
+HubSpot FY2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm  
+HubSpot Q3 FY2026 Form 10-Q: https://www.sec.gov/Archives/edgar/data/1404655/000119312526447363/  
+Salesforce FY2026 Form 10-K: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm  
+See data/source_register.csv for classifications and notes. USD millions unless stated otherwise.
 
-## Project structure
-```
-app.py
-config/assumptions.json
-data/illustrative_financials.csv
-docs/methodology.md
-src/ma_valuation/
-  dcf.py | multiples.py | transaction.py | model.py
-tests/
-```
-
-## Case-study assumptions and data integrity
-The included financial figures, share counts, market values, comparable-company multiples, transaction multiples and deal assumptions are **synthetic teaching inputs**. They are not actual reported Salesforce or HubSpot financial results, market quotes, analyst estimates, transaction terms or investment recommendations. The platform deliberately labels them illustrative to make the project runnable offline and reproducible.
-
-For a live investment-banking analysis, replace the inputs with sourced, date-stamped figures from company filings (SEC EDGAR), investor-relations materials and permitted market-data sources. Record units, currency, fiscal period, retrieval date, URL and any normalisation. Do not mix reported facts and analyst assumptions.
-
-## Methodology
-See [docs/methodology.md](docs/methodology.md) and [docs/data_dictionary.md](docs/data_dictionary.md). Model calculations are transparent and intentionally simplified for learning; they are not a substitute for a full three-statement model, diligence or professional advice.
-
-## Limitations
-- No live market-data API is called; the app runs offline from included CSV/JSON inputs.
-- Precedent transaction multiples are illustrative placeholders, not a verified deal database.
-- Accretion/dilution is a simplified annualised EPS bridge; excludes purchase accounting, financing fees, tax attributes, share-based compensation and complex dilution.
-- DCF outputs are highly sensitive to assumptions.
+## Assumptions and limitations
+Scenario share price, premium, beta, risk-free rate, equity risk premium, WACC override, forecast drivers, multiples, financing and synergies are illustrative. Trading and precedent multiples are not verified observed data. This is not a full three-statement or merger model: purchase accounting, detailed debt schedules, fees, tax attributes and pro forma balance sheet remain future extensions. Replace assumptions with dated and documented inputs before live use.
 
 ## Disclaimer
-Educational portfolio project only. Not investment, legal, tax or accounting advice. No actual offer, mandate or client engagement is implied.
+Educational portfolio project only. Not investment, legal, tax or accounting advice.
