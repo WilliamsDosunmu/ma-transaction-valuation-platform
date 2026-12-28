@@ -1,44 +1,53 @@
 # M&A Transaction & Valuation Platform
 
-A reproducible financial-analysis toolkit for evaluating mergers and acquisitions. The project is designed to bring together company financials, trading comparables, precedent transactions, DCF valuation and transaction analysis in one documented workflow.
+A reproducible, interactive investment-banking-style M&A case study. The worked example models a **hypothetical Salesforce (NYSE: CRM) acquisition of HubSpot (NYSE: HUBS)**. It is an educational simulation, not a report of an actual offer or transaction.
 
-> **Status:** Initial project scaffold. No valuation outputs or investment conclusions have been generated yet.
+## What it does
+- DCF valuation using unlevered free cash flow, WACC and terminal growth.
+- Public trading comparables and precedent transaction valuation.
+- Enterprise-to-equity bridge and offer-premium analysis.
+- Illustrative EPS accretion/dilution with funding and synergies.
+- WACC / terminal-growth sensitivity analysis.
+- Interactive Streamlit dashboard and CSV exports.
+- Input validation and automated unit tests.
 
-## Objectives
-- Build a clean, auditable company financials input pipeline.
-- Implement a three-statement-informed DCF framework with explicit assumptions.
-- Calculate trading comparables and precedent transaction multiples.
-- Present valuation ranges, sensitivities and key transaction considerations.
-- Produce concise, decision-useful outputs suitable for an investment committee discussion.
+## Quick start
+Python 3.10+ recommended.
 
-## Planned methodology
-1. Define the target company, reporting currency, fiscal periods and source hierarchy.
-2. Collect and document historical financials and market data.
-3. Normalise financials and identify non-recurring items.
-4. Forecast revenue, margins, taxes, working capital, capex and free cash flow.
-5. Calculate enterprise and equity value using DCF, trading comps and precedents.
-6. Run WACC, terminal growth, multiple and operating-case sensitivities.
-7. Reconcile valuation methods and document limitations.
-
-## Repository layout
-- `data/`: raw, processed and source-register locations. Do not commit licensed or confidential data.
-- `notebooks/`: exploratory and analytical notebooks.
-- `src/`: reusable Python modules.
-- `models/`: valuation model specifications and templates.
-- `outputs/`: generated charts and reports.
-- `docs/`: methodology, assumptions and decision log.
-- `tests/`: unit and validation tests.
-
-## Getting started
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## Data and integrity
-Record source, retrieval date, units, currency, period and any transformations for every input. Respect vendor licences and copyright. Use public, permitted data and clearly label estimates. Never present illustrative assumptions as reported facts.
+Run tests: `python -m pytest`
+
+## Project structure
+```
+app.py
+config/assumptions.json
+data/illustrative_financials.csv
+docs/ methodology.md
+src/ma_valuation/
+  dcf.py | multiples.py | transaction.py | model.py
+tests/
+```
+
+## Case-study assumptions and data integrity
+The included financial figures, share counts, market values, comparable-company multiples, transaction multiples and deal assumptions are **synthetic teaching inputs**. They are not actual reported Salesforce or HubSpot financial results, market quotes, analyst estimates, transaction terms or investment recommendations. The platform deliberately labels them illustrative to make the project runnable offline and reproducible.
+
+For a live investment-banking analysis, replace the inputs with sourced, date-stamped figures from company filings (SEC EDGAR), investor-relations materials and permitted market-data sources. Record units, currency, fiscal period, retrieval date, URL and any normalisation. Do not mix reported facts and analyst assumptions.
+
+## Methodology
+See [docs/methodology.md](docs/methodology.md) and [docs/data_dictionary.md](docs/data_dictionary.md). Model calculations are transparent and intentionally simplified for learning; they are not a substitute for a full three-statement model, diligence or professional advice.
+
+## Limitations
+- No live market-data API is called; the app runs offline from included CSV/JSON inputs.
+- Precedent transaction multiples are illustrative placeholders, not a verified deal database.
+- Accretion/dilution is a simplified annualised EPS bridge; excludes purchase accounting, financing fees, tax attributes, share-based compensation and complex dilution.
+- DCF outputs are highly sensitive to assumptions.
 
 ## Disclaimer
-Educational and portfolio research only; not investment, legal, tax or accounting advice.
+Educational portfolio project only. Not investment, legal, tax or accounting advice. No actual offer, mandate or client engagement is implied.
