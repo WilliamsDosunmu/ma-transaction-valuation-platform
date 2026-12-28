@@ -1,0 +1,6 @@
+dataset,field_or_scope,source_type,source_url,as_of_date,status,notes
+Target historical financials,All sample rows,Synthetic input,,2025,Illustrative,Replace with HubSpot SEC filings and investor relations reports
+Acquirer historical financials,All sample rows,Synthetic input,,2025,Illustrative,Replace with Salesforce SEC filings and investor relations reports
+Market prices,Target and acquirer prices,Synthetic assumption,,2025,Illustrative,Replace with dated permitted market data
+Trading multiples,Peer valuation multiples,Synthetic assumption,,2025,Illustrative,Build peer set and record EV and LTM financial metric dates
+Precedent transactions,Transaction multiples,Synthetic assumption,,2025,Illustrative,Populate from verified announced deal terms and filings
